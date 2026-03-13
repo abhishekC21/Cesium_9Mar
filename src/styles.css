@@ -1,0 +1,524 @@
+:root {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root,
+.appRoot,
+.fullSize {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.cesium-widget-credits {
+  display: none !important;
+}
+
+.cesium-viewer-fullscreenContainer {
+  top: 10px;
+  right: 10px;
+  left: auto;
+  bottom: auto;
+}
+
+#loadingOverlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(11, 16, 22, 0.72);
+  color: #f7fbff;
+  z-index: 20;
+}
+
+#loadingOverlay h1 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+#toolbar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px;
+  width: 240px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 115, 133, 0.38);
+  background: linear-gradient(150deg, rgba(228, 252, 255, 0.95), rgba(217, 238, 255, 0.92));
+  box-shadow: 0 10px 20px rgba(5, 36, 51, 0.24);
+  backdrop-filter: blur(4px);
+}
+
+#toolbar label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #074556;
+}
+
+#toolbar select,
+.speedInput {
+  width: 100%;
+  padding: 9px 34px 9px 11px;
+  border: 1px solid #2f9eb8;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ffffff, #f2fcff);
+  color: #073845;
+  font-size: 14px;
+  font-weight: 600;
+  appearance: none;
+  outline: none;
+}
+
+#toolbar select:focus,
+.speedInput:focus {
+  border-color: #056980;
+  box-shadow: 0 0 0 3px rgba(17, 136, 163, 0.22);
+}
+
+.speedInput {
+  padding-right: 11px;
+}
+
+.destinationInput {
+  font-size: 13px;
+}
+
+.destinationHint {
+  margin: 0;
+  font-size: 11px;
+  color: #0a4057;
+  opacity: 0.82;
+}
+
+.destinationError {
+  margin: 0;
+  font-size: 11px;
+  color: #7a1f1f;
+  background: rgba(255, 232, 232, 0.9);
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(122, 31, 31, 0.25);
+}
+
+.modelSelectWrapper {
+  position: relative;
+}
+
+.modelSelectWrapper::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid #067286;
+  border-bottom: 2px solid #067286;
+  transform: translateY(-62%) rotate(45deg);
+  pointer-events: none;
+}
+
+.droneHeightText {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #0a4057;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 7px 9px;
+  border-radius: 8px;
+}
+
+.droneHeightText strong {
+  color: #075f80;
+}
+
+.assignBtn {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #2f9eb8;
+  border-radius: 8px;
+  background: #e8f8fc;
+  color: #084658;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.assignBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.routeAssignmentText {
+  margin: 0;
+  font-size: 12px;
+  color: #0a4057;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+#driverViewPanel {
+  position: absolute;
+  top: 688px;
+  left: 14px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#pilotViewPanel {
+  position: absolute;
+  top: 400px;
+  left: 14px;
+  z-index: 30;
+}
+
+#droneViewPanel {
+  position: absolute;
+  top: 360px;
+  left: 14px;
+  z-index: 30;
+}
+
+#personViewPanel {
+  position: absolute;
+  top: 488px;
+  left: 14px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.personHint {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  max-width: 260px;
+  background: rgba(240, 252, 255, 0.93);
+  border: 1px solid rgba(47, 158, 184, 0.45);
+  color: #084658;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.driverViewBtn {
+  min-width: 160px;
+  padding: 10px 12px;
+  border: 1px solid #2f9eb8;
+  border-radius: 10px;
+  background: rgba(232, 248, 252, 0.96);
+  color: #084658;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 12px rgba(5, 36, 51, 0.18);
+}
+
+.driverViewBtn.active {
+  border-color: #056980;
+  background: #cceef7;
+  color: #063746;
+}
+
+.routeRuntimeCard {
+  min-width: 220px;
+  max-width: 260px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(47, 158, 184, 0.42);
+  background: rgba(240, 252, 255, 0.94);
+  box-shadow: 0 6px 12px rgba(5, 36, 51, 0.14);
+}
+
+.routeRuntimeText {
+  margin: 0;
+  color: #084658;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+#stylePanel {
+  position: absolute;
+  top: 48px;
+  right: 10px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.mapStyleToggleBtn {
+  position: absolute;
+  top: 6px;
+  right: 85px;
+  z-index: 31;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(22, 44, 70, 0.25);
+  background: rgba(255, 255, 255, 0.92);
+  color: #1f2f45;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.mapStyleToggleBtn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.mapStyleToggleBtn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(18, 90, 128, 0.25);
+}
+
+#stylePanel label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #1f2f45;
+}
+
+.styleButtons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.styleBtn {
+  padding: 8px 10px;
+  border: 1px solid #9ab4cf;
+  border-radius: 8px;
+  background: #fff;
+  color: #0f243a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.styleBtn:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.styleBtn.active {
+  border-color: #1858a8;
+  background: #eaf2fe;
+  color: #073b78;
+}
+
+.drawToggle {
+  width: 100%;
+}
+
+#inspectionPanel {
+  position: absolute;
+  top: 340px;
+  right: 10px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  width: 230px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+#inspectionPanel label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #1f2f45;
+}
+
+.inspectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.inspectionCloseBtn {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid rgba(31, 47, 69, 0.2);
+  background: rgba(255, 255, 255, 0.9);
+  color: #1f2f45;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.inspectionCloseBtn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.inspectionCloseBtn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(18, 90, 128, 0.2);
+}
+
+.inspectionHint {
+  margin: 0;
+  color: #2a3a4c;
+  font-size: 11px;
+}
+
+.directionButtons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.inspectionMetrics {
+  margin: 0;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(238, 246, 255, 0.95);
+  color: #17324b;
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.split-label {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(42, 42, 42, 0.8);
+  padding: 8px;
+  border-radius: 4px;
+  z-index: 9999;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+  pointer-events: none;
+}
+
+.split-label.right {
+  right: 0;
+}
+
+.tileMeshWarning {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 35;
+  background: rgba(33, 19, 5, 0.9);
+  color: #ffd9a6;
+  border: 1px solid rgba(255, 173, 51, 0.55);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+#cursorCoordinates {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 30;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(14, 63, 88, 0.34);
+  background: rgba(240, 252, 255, 0.9);
+  color: #073845;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  #toolbar {
+    left: 10px;
+    right: 10px;
+    width: auto;
+  }
+
+  #toolbar select {
+    min-width: 100%;
+  }
+
+  #stylePanel {
+    top: auto;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+  }
+
+  #inspectionPanel {
+    width: auto;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+  }
+
+  #driverViewPanel {
+    top: auto;
+    bottom: 138px;
+    left: 10px;
+  }
+
+  #pilotViewPanel {
+    top: auto;
+    bottom: 138px;
+    left: 10px;
+  }
+
+  #droneViewPanel {
+    top: auto;
+    bottom: 138px;
+    left: 10px;
+  }
+
+  #personViewPanel {
+    top: auto;
+    bottom: 138px;
+    left: 10px;
+  }
+
+  #cursorCoordinates {
+    right: 10px;
+    bottom: 10px;
+    font-size: 11px;
+  }
+
+  .styleButtons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
