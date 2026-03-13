@@ -42,6 +42,7 @@ type Params = {
   setVehicleRouteRuntime: Dispatch<SetStateAction<Record<string, VehicleRouteRuntime>>>;
 };
 
+<<<<<<< HEAD
 const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
 
 const getAdaptiveGroundSpeedMultiplier = (
@@ -87,6 +88,8 @@ const getAdaptiveGroundSpeedMultiplier = (
   return Cesium.Math.clamp(multiplier, 0.35, 1);
 };
 
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
 export const useRouteAnimationEffect = ({
   viewerRef,
   routeAssignments,
@@ -170,6 +173,7 @@ export const useRouteAnimationEffect = ({
         if (!isAircraft && !isGroundVehicle && !isDrone && !isPerson) {
           return;
         }
+<<<<<<< HEAD
         const currentDistance = routeProgressRef.current[vehicleName] ?? 0;
         const isAdaptiveSpeedStyle = activeStyle === "base" || activeStyle === "satellite" || activeStyle === "obstruction3d";
         const adaptiveMultiplier = isGroundVehicle && isAdaptiveSpeedStyle
@@ -183,6 +187,15 @@ export const useRouteAnimationEffect = ({
               ? assignment.speedMps
               : DRONE_ROUTE_SPEED_METERS_PER_SECOND;
 
+=======
+        const routeSpeedMetersPerSecond = isAircraft
+          ? AIRCRAFT_ROUTE_SPEED_METERS_PER_SECOND
+          : isGroundVehicle || isPerson
+            ? assignment.speedMps
+            : DRONE_ROUTE_SPEED_METERS_PER_SECOND;
+
+        const currentDistance = routeProgressRef.current[vehicleName] ?? 0;
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
         const nextDistance = isGroundVehicle || isPerson
           ? Math.min(currentDistance + deltaSeconds * routeSpeedMetersPerSecond, routeData.totalDistance)
           : (currentDistance + deltaSeconds * routeSpeedMetersPerSecond) % routeData.totalDistance;

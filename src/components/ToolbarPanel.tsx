@@ -2,7 +2,10 @@ import { ModelOption, RouteAssignment, SavedRoute, VehicleOption } from "../type
 
 type Props = {
   activeModel: ModelOption;
+<<<<<<< HEAD
   activeStyle: string;
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
   maxFormationOffset: number;
   modelOptions: ModelOption[];
   selectedDroneName: string;
@@ -18,23 +21,32 @@ type Props = {
   routeAssignments: Record<string, RouteAssignment>;
   groundVehicleSpeedKmh: string;
   personSpeedKmh: string;
+<<<<<<< HEAD
   groundDestinationLat: string;
   groundDestinationLon: string;
   groundDestinationError: string | null;
   isAssigningDestination: boolean;
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
   onModelChange: (modelText: string) => void;
   onVehicleChange: (name: string) => void;
   onRouteSelectChange: (name: string) => void;
   onGroundVehicleSpeedChange: (value: string) => void;
   onPersonSpeedChange: (value: string) => void;
+<<<<<<< HEAD
   onGroundDestinationLatChange: (value: string) => void;
   onGroundDestinationLonChange: (value: string) => void;
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
   onAssignRoute: () => void;
 };
 
 const ToolbarPanel = ({
   activeModel,
+<<<<<<< HEAD
   activeStyle,
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
   maxFormationOffset,
   modelOptions,
   selectedDroneName,
@@ -50,17 +62,23 @@ const ToolbarPanel = ({
   routeAssignments,
   groundVehicleSpeedKmh,
   personSpeedKmh,
+<<<<<<< HEAD
   groundDestinationLat,
   groundDestinationLon,
   groundDestinationError,
   isAssigningDestination,
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
   onModelChange,
   onVehicleChange,
   onRouteSelectChange,
   onGroundVehicleSpeedChange,
   onPersonSpeedChange,
+<<<<<<< HEAD
   onGroundDestinationLatChange,
   onGroundDestinationLonChange,
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
   onAssignRoute,
 }: Props) => {
   const selectedVehicleName =
@@ -71,10 +89,13 @@ const ToolbarPanel = ({
         : activeModel.text === "Ground Vehicle"
           ? selectedGroundVehicleName
           : selectedPersonName;
+<<<<<<< HEAD
   const isRoadRoutingStyle = activeStyle === "base" || activeStyle === "satellite" || activeStyle === "obstruction3d";
   const hasDestination = groundDestinationLat.trim() !== "" && groundDestinationLon.trim() !== "";
   const canAssign =
     (activeModel.text === "Ground Vehicle" && isRoadRoutingStyle && hasDestination) || Boolean(selectedRouteName);
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
 
   return (
     <div id="toolbar">
@@ -177,6 +198,7 @@ const ToolbarPanel = ({
               />
             </>
           )}
+<<<<<<< HEAD
           {activeModel.text === "Ground Vehicle" && isRoadRoutingStyle && (
             <>
               <label htmlFor="destinationLat">Destination Latitude</label>
@@ -205,6 +227,10 @@ const ToolbarPanel = ({
           )}
           <button type="button" className="assignBtn" disabled={!canAssign || isAssigningDestination} onClick={onAssignRoute}>
             {isAssigningDestination ? "Assigning..." : "Assign"}
+=======
+          <button type="button" className="assignBtn" disabled={!selectedRouteName} onClick={onAssignRoute}>
+            Assign
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
           </button>
           {routeAssignments[selectedVehicleName] && (
             <p className="routeAssignmentText">

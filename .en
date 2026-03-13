@@ -1,0 +1,2 @@
+VITE_CESIUM_ION_TOKEN="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIxOGFkZjVlZS0wNjA0LTRhN2EtOWQ1Mi0xZTAzYzNjMTFiZWIiLCJpZCI6MzkwOTQ3LCJpYXQiOjE3NzEyMTgyNzZ9.07HlGO2eAhiISWhQPj4tBLeTpZv2WKpZsfym6Pr1RK0"
+VITE_GROUND_VEHICLE_MODEL_URL="https://cdn.jsdelivr.net/gh/CesiumGS/cesium@main/Apps/SampleData/models/CesiumMilkTruck/CesiumMilkTruck.glb"

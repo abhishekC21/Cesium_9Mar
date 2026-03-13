@@ -98,8 +98,11 @@ export const AIRCRAFT_OFFSETS = [
 ];
 
 export const ionToken = import.meta.env.VITE_CESIUM_ION_TOKEN?.trim();
+<<<<<<< HEAD
 export const roadRoutingBaseUrl =
   import.meta.env.VITE_ROAD_ROUTING_BASE_URL?.trim() || "https://router.project-osrm.org";
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
 export const tileMeshIonAssetId = Number(import.meta.env.VITE_TILE_MESH_ASSET_ID ?? "3443919");
 export const personModelUrl = import.meta.env.VITE_PERSON_MODEL_URL?.trim() || `${sampleModelBase}/CesiumMan/Cesium_Man.glb`;
 export const groundVehicleModelUrl =

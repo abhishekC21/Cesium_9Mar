@@ -18,8 +18,11 @@ import { useViewerBaseEffects } from "./hooks/useViewerBaseEffects";
 import { useVehicleOptions } from "./hooks/useVehicleOptions";
 import { useInspectionControls } from "./hooks/useInspectionControls";
 import { usePersonCameraController } from "./hooks/usePersonCameraController";
+<<<<<<< HEAD
 import { useGroundDestinationPickEffect } from "./hooks/useGroundDestinationPickEffect";
 import { buildRoadRoute } from "./managers/RoadRouteManager";
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
 import { VehicleRouteRuntime } from "./types/appTypes";
 
 function App() {
@@ -33,7 +36,10 @@ function App() {
   const drawHandlerRef = useRef<Cesium.ScreenSpaceEventHandler | null>(null);
   const cursorHandlerRef = useRef<Cesium.ScreenSpaceEventHandler | null>(null);
   const inspectHandlerRef = useRef<Cesium.ScreenSpaceEventHandler | null>(null);
+<<<<<<< HEAD
   const destinationPickHandlerRef = useRef<Cesium.ScreenSpaceEventHandler | null>(null);
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
   const selectedFeatureRef = useRef<Cesium.Cesium3DTileFeature | null>(null);
   const selectedFeatureColorRef = useRef<Cesium.Color | null>(null);
   const terrainHighlightRef = useRef<Cesium.Entity | null>(null);
@@ -46,6 +52,7 @@ function App() {
   const [isPersonViewEnabled, setIsPersonViewEnabled] = useState(false);
   const [groundVehicleSpeedKmh, setGroundVehicleSpeedKmh] = useState(String(Math.round(GROUND_ROUTE_SPEED_METERS_PER_SECOND * 3.6)));
   const [personSpeedKmh, setPersonSpeedKmh] = useState(String((PERSON_WALK_SPEED_METERS_PER_SECOND * 3.6).toFixed(1)));
+<<<<<<< HEAD
   const [groundDestinationLat, setGroundDestinationLat] = useState("");
   const [groundDestinationLon, setGroundDestinationLon] = useState("");
   const [groundDestinationError, setGroundDestinationError] = useState<string | null>(null);
@@ -53,6 +60,10 @@ function App() {
   const [vehicleRouteRuntime, setVehicleRouteRuntime] = useState<Record<string, VehicleRouteRuntime>>({});
   const [styleAppliedVersion, setStyleAppliedVersion] = useState(0);
   const [isMapStyleOpen, setIsMapStyleOpen] = useState(true);
+=======
+  const [vehicleRouteRuntime, setVehicleRouteRuntime] = useState<Record<string, VehicleRouteRuntime>>({});
+  const [styleAppliedVersion, setStyleAppliedVersion] = useState(0);
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
 
   const {
     loading,
@@ -181,12 +192,15 @@ function App() {
     setLoading,
     setCursorCoordinates,
     setInspectionInfo,
+<<<<<<< HEAD
     setDestinationCoordinates: ({ lat, lon }) => {
       setGroundDestinationLat(lat);
       setGroundDestinationLon(lon);
       setGroundDestinationError(null);
     },
     getActiveModelText: () => activeModel.text,
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
     clearInspectionHighlightInViewer,
   });
 
@@ -247,6 +261,7 @@ function App() {
     setSavedRoutes,
   });
 
+<<<<<<< HEAD
   useGroundDestinationPickEffect({
     viewerRef,
     destinationPickHandlerRef,
@@ -260,6 +275,8 @@ function App() {
     },
   });
 
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
   usePersonCameraController({
     viewerRef,
     selectedPersonName,
@@ -325,6 +342,7 @@ function App() {
     }
   }, [activeModel.text]);
 
+<<<<<<< HEAD
   const parseNumber = (value: string) => {
     const parsed = Number.parseFloat(value);
     return Number.isFinite(parsed) ? parsed : null;
@@ -398,13 +416,18 @@ function App() {
   const isRoadRoutingStyle = activeStyle === "base" || activeStyle === "satellite" || activeStyle === "obstruction3d";
   const hasDestinationValues = groundDestinationLat.trim() !== "" && groundDestinationLon.trim() !== "";
 
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
   return (
     <div className="appRoot">
       <div id="cesiumContainer" ref={containerRef} className="fullSize" />
       {loading && <LoadingOverlay />}
       <ToolbarPanel
         activeModel={activeModel}
+<<<<<<< HEAD
         activeStyle={activeStyle}
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
         maxFormationOffset={maxFormationOffset}
         modelOptions={modelOptions}
         selectedDroneName={selectedDroneName}
@@ -420,10 +443,13 @@ function App() {
         routeAssignments={routeAssignments}
         groundVehicleSpeedKmh={groundVehicleSpeedKmh}
         personSpeedKmh={personSpeedKmh}
+<<<<<<< HEAD
         groundDestinationLat={groundDestinationLat}
         groundDestinationLon={groundDestinationLon}
         groundDestinationError={groundDestinationError}
         isAssigningDestination={isAssigningDestination}
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
         onModelChange={(modelText) => {
           const selected = modelOptions.find((option) => option.text === modelText);
           if (selected) {
@@ -444,6 +470,7 @@ function App() {
         onRouteSelectChange={setSelectedRouteName}
         onGroundVehicleSpeedChange={setGroundVehicleSpeedKmh}
         onPersonSpeedChange={setPersonSpeedKmh}
+<<<<<<< HEAD
         onGroundDestinationLatChange={(value) => {
           setGroundDestinationLat(value);
           setGroundDestinationError(null);
@@ -464,6 +491,9 @@ function App() {
           }
           handleAssignRoute(Number(activeModel.text === "Person 3D Model" ? personSpeedKmh : groundVehicleSpeedKmh));
         }}
+=======
+        onAssignRoute={() => handleAssignRoute(Number(activeModel.text === "Person 3D Model" ? personSpeedKmh : groundVehicleSpeedKmh))}
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
       />
       <VehicleViewPanels
         activeModelText={activeModel.text}
@@ -482,6 +512,7 @@ function App() {
         onDroneViewToggle={handleDroneViewToggle}
         onPersonViewToggle={handlePersonViewToggle}
       />
+<<<<<<< HEAD
       <button
         type="button"
         className="mapStyleToggleBtn"
@@ -503,11 +534,24 @@ function App() {
         />
       )}
       {activeStyle === "obstruction3d" && inspectionInfo && (
+=======
+      <MapStylePanel
+        activeStyle={activeStyle}
+        mapStyleOptions={mapStyleOptions}
+        isLineDrawingEnabled={isLineDrawingEnabled}
+        onStyleChange={setActiveStyle}
+        onLineStringToggle={() => setIsLineDrawingEnabled((prev) => !prev)}
+      />
+      {activeStyle === "obstruction3d" && (
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
         <InspectionPanel
           inspectionInfo={inspectionInfo}
           inspectionDirectionButtons={inspectionDirectionButtons}
           onDirectionClick={onFocusInspectionDirection}
+<<<<<<< HEAD
           onClose={() => setInspectionInfo(null)}
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
         />
       )}
       {tileMeshError && <div className="tileMeshWarning">{tileMeshError}</div>}

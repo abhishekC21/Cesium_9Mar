@@ -2,8 +2,11 @@ import * as Cesium from "cesium";
 
 export const getRouteDisplayName = (index: number) => `Route ${index}`;
 
+<<<<<<< HEAD
 export const getRoadRouteDisplayName = (index: number) => `Road Route ${index}`;
 
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
 export const buildRouteCoordinatesSummary = (positions: Cesium.Cartesian3[]) =>
   positions
     .map((position, pointIndex) => {

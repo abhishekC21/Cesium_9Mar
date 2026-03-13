@@ -4,13 +4,17 @@ type Props = {
   inspectionInfo: InspectionInfo | null;
   inspectionDirectionButtons: DirectionOption[];
   onDirectionClick: (heading: number) => void;
+<<<<<<< HEAD
   onClose: () => void;
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
 };
 
 const InspectionPanel = ({
   inspectionInfo,
   inspectionDirectionButtons,
   onDirectionClick,
+<<<<<<< HEAD
   onClose,
 }: Props) => (
   <div id="inspectionPanel">
@@ -22,6 +26,12 @@ const InspectionPanel = ({
         </svg>
       </button>
     </div>
+=======
+}: Props) => (
+  <div id="inspectionPanel">
+    <label>Object Inspection</label>
+    <p className="inspectionHint">Click a building or mountain to highlight and inspect.</p>
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
     <p className="inspectionMetrics">
       Type: {inspectionInfo?.kind ?? "--"}
       <br />
@@ -35,7 +45,10 @@ const InspectionPanel = ({
       <br />
       Lon: {inspectionInfo ? inspectionInfo.longitude.toFixed(6) : "--"}
     </p>
+<<<<<<< HEAD
     <p className="inspectionHint">Click a building or mountain to highlight and inspect.</p>
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
     <div className="directionButtons">
       {inspectionDirectionButtons.map((direction) => (
         <button

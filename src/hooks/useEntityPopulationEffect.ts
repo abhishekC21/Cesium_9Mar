@@ -77,6 +77,7 @@ export const useEntityPopulationEffect = ({
           model: { uri: activeModel.url, minimumPixelSize: 128, maximumScale: 20000 },
         });
 
+<<<<<<< HEAD
     const sampleGroundVehicleHeights = async () => {
       const cartographics = groundVehicleListOptions.map((vehicleOption) =>
         Cesium.Cartographic.fromDegrees(vehicleOption.lon, vehicleOption.lat),
@@ -96,6 +97,8 @@ export const useEntityPopulationEffect = ({
       }
     };
 
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
     const populateEntities = async () => {
       if (activeModel.text === "Aircraft") {
         aircraftListOptions.forEach((aircraftOption, index) => {
@@ -128,10 +131,20 @@ export const useEntityPopulationEffect = ({
 
       if (activeModel.text === "Ground Vehicle") {
         const sampledVehicleCartographics = isTerrainGroundStyle
+<<<<<<< HEAD
           ? await sampleGroundVehicleHeights()
           : groundVehicleListOptions.map((vehicleOption) =>
               Cesium.Cartographic.fromDegrees(vehicleOption.lon, vehicleOption.lat, 0),
             );
+=======
+          ? await Cesium.sampleTerrainMostDetailed(
+              viewer.terrainProvider,
+              groundVehicleListOptions.map((vehicleOption) =>
+                Cesium.Cartographic.fromDegrees(vehicleOption.lon, vehicleOption.lat),
+              ),
+            )
+          : groundVehicleListOptions.map((vehicleOption) => Cesium.Cartographic.fromDegrees(vehicleOption.lon, vehicleOption.lat, 0));
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
 
         if (cancelled) {
           return;

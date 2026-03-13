@@ -17,8 +17,11 @@ type Params = {
   setLoading: (value: boolean) => void;
   setCursorCoordinates: (value: { lat: number; lon: number } | null) => void;
   setInspectionInfo: (value: InspectionInfo | null) => void;
+<<<<<<< HEAD
   setDestinationCoordinates?: (value: { lat: string; lon: string }) => void;
   getActiveModelText?: () => string;
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
   clearInspectionHighlightInViewer: (viewer: Cesium.Viewer) => void;
 };
 
@@ -35,8 +38,11 @@ export const useViewerBaseEffects = ({
   setLoading,
   setCursorCoordinates,
   setInspectionInfo,
+<<<<<<< HEAD
   setDestinationCoordinates,
   getActiveModelText,
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
   clearInspectionHighlightInViewer,
 }: Params) => {
   const safeDestroyHandler = (handler: Cesium.ScreenSpaceEventHandler | null) => {
@@ -183,12 +189,15 @@ export const useViewerBaseEffects = ({
       const cartographic = Cesium.Cartographic.fromCartesian(cartesian);
       const latitude = Cesium.Math.toDegrees(cartographic.latitude);
       const longitude = Cesium.Math.toDegrees(cartographic.longitude);
+<<<<<<< HEAD
       if (setDestinationCoordinates && getActiveModelText?.() === "Ground Vehicle") {
         setDestinationCoordinates({
           lat: latitude.toFixed(6),
           lon: longitude.toFixed(6),
         });
       }
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
 
       if (picked instanceof Cesium.Cesium3DTileFeature) {
         selectedFeatureRef.current = picked;
@@ -227,8 +236,11 @@ export const useViewerBaseEffects = ({
     selectedFeatureColorRef,
     terrainHighlightRef,
     setInspectionInfo,
+<<<<<<< HEAD
     setDestinationCoordinates,
     getActiveModelText,
+=======
+>>>>>>> 13dea999a689e16ed460519c1d2b427bb2bee168
     clearInspectionHighlightInViewer,
   ]);
 };
